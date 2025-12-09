@@ -1,0 +1,45 @@
+version: '3.9'
+
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: yii-os-nginx
+    ports:
+      - "8081:80"
+    volumes:
+      - ./src:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - ./uploads:/var/www/html/uploads
+    depends_on:
+      - php
+    networks:
+      - yii-net
+
+  php:
+    build: ./docker/php
+    container_name: yii-os-php
+    volumes:
+      - ./src:/var/www/html
+      - ./uploads:/var/www/html/uploads
+    environment:
+      PHP_ENABLE_XDEBUG: 0
+    networks:
+      - yii-net
+
+  postgres:
+    image: postgres:17-alpine
+    container_name: yii-os-postgres
+    environment:
+      POSTGRES_DB: yii_os
+      POSTGRES_USER: yii
+      POSTGRES_PASSWORD: yii
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./docker/db:/var/lib/postgresql/data
+    networks:
+      - yii-net
+
+networks:
+  yii-net:
+    driver: bridge

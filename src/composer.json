@@ -1,0 +1,55 @@
+{
+    "name": "yiisoft/yii2-app-advanced",
+    "description": "Yii 2 Advanced Project Template",
+    "keywords": ["yii2", "framework", "advanced", "project template"],
+    "homepage": "https://www.yiiframework.com/",
+    "type": "project",
+    "license": "BSD-3-Clause",
+    "minimum-stability": "stable",
+    "require": {
+        "php": ">=7.4.0",
+        "yiisoft/yii2": "~2.0.45",
+        "yiisoft/yii2-bootstrap5": "~2.0.2",
+        "yiisoft/yii2-symfonymailer": "~2.0.3",
+        "firebase/php-jwt": "^6.11"
+    },
+    "require-dev": {
+        "yiisoft/yii2-debug": "~2.1.0",
+        "yiisoft/yii2-gii": "~2.2.0",
+        "phpunit/phpunit": "^11",
+        "kint-php/kint": "^6.1"
+    },
+
+    "autoload": {
+        "psr-4": {
+            "common\\": "common/",
+            "frontend\\": "frontend/",
+            "backend\\": "backend/",
+            "console\\": "console/"
+        }
+    },
+
+    "autoload-dev": {
+        "psr-4": {
+            "tests\\": "tests/",
+            "common\\tests\\": ["common/tests/", "common/tests/_support"]
+        }
+    },
+
+    "config": {
+        "allow-plugins": {
+            "yiisoft/yii2-composer": true
+        },
+        "process-timeout": 1800,
+        "fxp-asset": {
+            "enabled": false
+        }
+    },
+
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://asset-packagist.org"
+        }
+    ]
+}
